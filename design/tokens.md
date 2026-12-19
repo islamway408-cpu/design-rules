@@ -46,7 +46,7 @@
 - Cairo Black كيتسمح كتنويع D4 لعنوان البلوك (شوف `02-typography.md`)، ماشي كخط أساسي.
 - المقاسات (rem، أساس 16px): 0.75 · 0.8125 · 0.9375 · 1.0625 · 1.25 · 1.5 · 1.9.
 - `line-height` 1.7 للنص العربي، 1.25 للعناوين. `letter-spacing: 0` دائماً.
-- مقاسات الفيديو بالبكسل: شوف `design/skills/motion-graphics-reportage/references/02-typography.md`.
+- مقاسات الفيديو بالبكسل: شوف `motion-graphics-reportage/references/02-typography.md` فمستودع `skills`.
 
 ## 4. اللون فالنص
 
@@ -72,7 +72,7 @@
 
 - ضغطة صف: 90ms، `scale(.99)`. انتقال شاشة: 180ms. شريط سفلي: 220ms.
 - `prefers-reduced-motion` كتلغي كلشي.
-- مدد وeasing ديال الفيديو: `design/skills/motion-graphics-reportage/references/03-motion-timing.md`.
+- مدد وeasing ديال الفيديو: `motion-graphics-reportage/references/03-motion-timing.md` فمستودع `skills`.
 
 ## 8. ممنوعات
 

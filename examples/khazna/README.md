@@ -26,7 +26,7 @@ fonts/  icons/        Cairo + Amiri + الأيقونات
 python3 -m http.server 8080     # من داخل المجلد
 ```
 
-باش تعاود تبني الفهارس وتنشر، شوف `skills/file-cabinet-app/SKILL.md`.
+باش تعاود تبني الفهارس وتنشر، شوف `file-cabinet-app/SKILL.md` فمستودع `skills`.
 
 ## شنو تعلمنا منّو (وزيدو فالمهارة)
 

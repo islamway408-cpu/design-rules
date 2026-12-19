@@ -1,11 +1,11 @@
 # قواعد التصميم — Design Rules
 
-مستودع واحد فيه **هوية التصميم** و**المهارات** اللي كيستعملوها الوكلاء باش يبنبو تطبيقات وفيديوهات
-بنفس الشكل ونفس القواعد. أي وكيل كيبني تطبيق ولا موشن غرافيك كيقرا من هنا قبل ما يبدا.
+هاد المستودع فيه **هوية التصميم** فقط: الألوان، الخطوط، المقاسات، RTL، والحركة.
+المهارات اللي كتستعمل هاد الهوية كاينة فمستودع منفصل: [`skills`](https://github.com/islamway408-cpu/skills).
 
-> One repo with the design identity (colours, type, RTL, motion) and the skills that use it:
-> a file-cabinet app over static hosting, and the Arabic reportage motion-graphics system.
-> Public on purpose: any agent can read it.
+> One repo with the design identity only (colours, type, RTL, motion).
+> The skills that use it live in the `skills` repo: a file-cabinet app over static hosting,
+> and the Arabic reportage motion-graphics system. Public on purpose: any agent can read it.
 
 ## شنو كاين
 
@@ -13,25 +13,15 @@
 design/
   tokens.md                     الهوية: الألوان، الخطوط، المقاسات، RTL، الحركة
   ia.md                         المعلوماتية (IA): كيفاش كتترتب الشاشات والتنقّل
-  skills/motion-graphics-reportage/   حزمة موشن غرافيك الروبورتاج (SKILL.md + مراجع + خطوط + سكريبت)
-skills/
-  file-cabinet-app/             مهارة بناء تطبيق ملفات فوق استضافة ساكنة (Drive-like)
-    SKILL.md
-    references/manifest-and-hosting.md    سكيما الفهارس + surge pull/publish + فخ CORS
-    references/ia-navigation.md           الشاشات، التنقّل، الحالات، اللمس
-    references/design-tokens-rtl.md       التوكنز مطبّقة على التطبيق
-    references/sources.md                 المراجع الحقيقية (Drive/Dropbox/Nextcloud/أنماط UI)
-    scripts/make_manifest.py              كيبني _manifest.json ديال مشروع
-    scripts/make_index.py                 كيبني projects.json + نسخ محلية للفهارس
-    assets/titles.example.json            صيغة قواعد الأسماء
 examples/
-  khazna/                       التطبيق اللي تبنى بهاد المهارة (كود كامل + روابط حيّة)
+  khazna/                       التطبيق اللي تبنى بمهارة file-cabinet-app (كود كامل + روابط حيّة)
+INDEX.md                        خريطة المستودعات الستة
 ```
 
 ## كيفاش يستعملو الوكيل
 
 1. اقرا `design/tokens.md` و`design/ia.md` — هوما القاعدة.
-2. اقرا `SKILL.md` ديال المهارة اللي كتخص المهمة (تطبيق ولا فيديو).
+2. اقرا `SKILL.md` ديال المهارة اللي كتخص المهمة (تطبيق ولا فيديو) — المهارات فمستودع `skills`.
 3. رجع للمراجع اللي كيسميهم الـ`SKILL.md` قبل التنفيذ، ماشي من بعد.
 4. تحقق بالعين: سكرينشوت للشاشات، ولا فريم من الفيديو، قبل ما تقول «واجد».
 
@@ -46,5 +36,5 @@ examples/
 ## الرخصة
 
 - الكود والسكريبتات: MIT.
-- الخطوط: SIL Open Font License (شوف `design/skills/motion-graphics-reportage/assets/fonts/OFL-*.txt`)،
+- الخطوط: SIL Open Font License (شوف `motion-graphics-reportage/assets/fonts/OFL-*.txt` فمستودع `skills`)،
   وCairo وAmiri فـ`examples/khazna/fonts/` من Google Fonts بنفس الرخصة.

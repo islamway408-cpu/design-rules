@@ -8,8 +8,8 @@
 | --- | --- |
 | أي عمل فيه واجهة أو صورة أو فيديو | `design/tokens.md` (الهوية) |
 | بناء تطبيق فيه شاشات وتنقّل | + `design/ia.md` |
-| تطبيق ملفات فوق استضافة ساكنة (surge, S3, Pages) | + `skills/file-cabinet-app/SKILL.md` ومن بعد المراجع اللي كيسمي |
-| موشن غرافيك ديال روبورتاج | + `design/skills/motion-graphics-reportage/SKILL.md` |
+| تطبيق ملفات فوق استضافة ساكنة (surge, S3, Pages) | + `file-cabinet-app/SKILL.md` فمستودع [`skills`](https://github.com/islamway408-cpu/skills)، ومن بعد المراجع اللي كيسمي |
+| موشن غرافيك ديال روبورتاج | + `motion-graphics-reportage/SKILL.md` فمستودع `skills` |
 
 ## قواعد ثابتة
 
@@ -26,6 +26,6 @@
 
 ## شنو كيتزاد هنا
 
-- مهارة جديدة؟ `skills/<name>/SKILL.md` + `references/` + `scripts/`.
+- مهارة جديدة؟ فمستودع `skills`: `<name>/SKILL.md` + `references/` + `scripts/`.
 - قاعدة تصميم جديدة؟ `design/tokens.md` ولا `design/ia.md`، مع سطر يشرح علاش.
 - مثال كامل؟ `examples/<name>/` مع README صغير فيه الروابط الحيّة.

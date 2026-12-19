@@ -11,6 +11,8 @@
 | [`channels`](https://github.com/islamway408-cpu/channels) | خاص | هوية القنوات | `قصة ومعلومة/` (identity + سكريبتات + أصول) |
 | `design-rules` (هذا) | عام | نظام التصميم | `design/tokens.md`، `design/ia.md`، أمثلة، ومهارات مرجعية |
 
+**المهارات فـ[`islamway408-cpu/skills`](https://github.com/islamway408-cpu/skills) (private).** هاد المستودع فيه الهوية فقط، بلا مهارات.
+
 ## قواعد ثابتة
 
 - كل دفع كيدوز من وكيل الناشر. ما كاينش توكنات فأي مستودع.
