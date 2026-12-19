@@ -3,7 +3,7 @@
    No framework, no build step. */
 'use strict';
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const COLL = new Intl.Collator('ar', { numeric: true, sensitivity: 'base' });

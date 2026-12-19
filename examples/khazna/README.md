@@ -5,7 +5,7 @@
 
 - حيّ: https://raff-khazna.surge.sh
 - ثلاث لغات: العربية (RTL) · English · Français (LTR)، مع `?lang=ar|en|fr` فاي رابط.
-- APK: https://raff-khazna.surge.sh/download/khazna-1.0.0.apk
+- APK: https://raff-khazna.surge.sh/download/khazna-1.0.2.apk
 
 ## الملفات
 
