@@ -1,0 +1,53 @@
+{
+  "name": "motion-graphics-reportage",
+  "version": "1.0.0",
+  "description": "نظام الموشن جرافيك في الروبورتاج العربي: أين يدخل العنصر وأين لا، الخطوط والمقاسات والألوان، حركة كل عنصر ومدته، الخريطة والـlower third والعداد والسبتيتر، وبوابة الإنتاج الإلزامية (D1-D4). Arabic long-form reportage motion graphics system.",
+  "author": {
+    "name": "Instinct"
+  },
+  "keywords": [
+    "arabic",
+    "rtl",
+    "motion-graphics",
+    "reportage",
+    "broadcast",
+    "lower-third",
+    "map-animation",
+    "ffmpeg",
+    "documentary"
+  ],
+  "license": "MIT",
+  "skills": [
+    "./"
+  ],
+  "updated": "2026-12-19",
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "assets/examples/01-block-title.png",
+    "assets/examples/02-lower-third.png",
+    "assets/examples/03-map.png",
+    "assets/examples/04-number.png",
+    "assets/examples/05-caption.png",
+    "assets/fonts/Almarai-ExtraBold.ttf",
+    "assets/fonts/Cairo-Black.ttf",
+    "assets/fonts/Cairo-Bold.ttf",
+    "assets/fonts/Cairo-Regular.ttf",
+    "assets/fonts/IBMPlexSansArabic-Bold.ttf",
+    "assets/fonts/IBMPlexSansArabic-Regular.ttf",
+    "assets/fonts/NotoKufiArabic-Black.ttf",
+    "assets/fonts/NotoKufiArabic-Bold.ttf",
+    "assets/fonts/OFL-almarai.txt",
+    "assets/fonts/OFL-cairo.txt",
+    "assets/fonts/OFL-ibmplexsansarabic.txt",
+    "assets/fonts/OFL-notokufiarabic.txt",
+    "references/01-elements.md",
+    "references/02-typography.md",
+    "references/03-motion-timing.md",
+    "references/04-map-system.md",
+    "references/05-production-gate.md",
+    "references/06-ffmpeg-pil-recipes.md",
+    "scripts/mg_card.py"
+  ],
+  "entry": "SKILL.md"
+}
