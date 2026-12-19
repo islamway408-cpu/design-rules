@@ -4,6 +4,7 @@
 ديال كل مشروع، وكيعرض الملفات مع تشغيل صوت، عارض صور، بحث عام، وتحميل.
 
 - حيّ: https://raff-khazna.surge.sh
+- ثلاث لغات: العربية (RTL) · English · Français (LTR)، مع `?lang=ar|en|fr` فاي رابط.
 - APK: https://raff-khazna.surge.sh/download/khazna-1.0.0.apk
 
 ## الملفات

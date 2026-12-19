@@ -1,7 +1,7 @@
 {
   "name": "خزانة",
   "short_name": "خزانة",
-  "description": "كل ملفاتي فبلاصة واحدة",
+  "description": "كل ملفاتي في مكان واحد",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",

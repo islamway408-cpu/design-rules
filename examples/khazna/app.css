@@ -93,7 +93,8 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .iconbtn:hover{background:var(--surface-2)}
 .iconbtn:active{transform:scale(.94)}
 .iconbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.back svg{transform:scaleX(-1)}
+.back svg{transform:none}
+html[dir="rtl"] .back svg{transform:scaleX(-1)}
 
 /* ---------- search ---------- */
 .search{

@@ -3,7 +3,7 @@
    No framework, no build step. */
 'use strict';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const COLL = new Intl.Collator('ar', { numeric: true, sensitivity: 'base' });
@@ -27,60 +27,98 @@ const state = {
   audio: { queue: [], i: -1, project: null, playing: false },
   prefs: {
     theme: LS.get('khazna.theme', 'ink'),
-    lang: LS.get('khazna.lang', 'darija'),
+    lang: (function () {
+      const v = LS.get('khazna.lang', 'ar');
+      return ['en', 'fr'].indexOf(v) >= 0 ? v : 'ar';   // darija/fusha from older builds both become Arabic
+    })(),
     scale: LS.get('khazna.scale', 1)
   }
 };
 
 /* ---------------- labels ---------------- */
 const STR = {
-  darija: {
-    app: 'خزانة', tagline: 'كل ملفاتي فبلاصة واحدة',
-    projects: 'المشاريع', search_all: 'قلّب فكل الملفات…', search_in: 'قلّب فهاد المشروع…', search_hint: 'كتب شي كلمة وقلّب فكل الملفات',
-    files: 'ملفات', total: 'الحجم', updated: 'آخر تحديث', projects_n: 'مشاريع',
-    all: 'الكل', audio: 'صوت', image: 'صور', book: 'كتب', data: 'بيانات', page: 'صفحات', other: 'أخرى',
-    open: 'فتح', play: 'تشغيل', download: 'تحميل', copy: 'نسخ الرابط', share: 'مشاركة',
-    open_site: 'فتح فالموقع', copied: 'تنسخ الرابط.', downloaded: 'تحمّل فالتنزيلات.',
-    dl_browser: 'تحل فالمتصفح — حمّلو من تما.',
-    empty_p: 'ما كاين حتى ملف فهاد المشروع.', empty_s: 'ما لقيناش شي حاجة.',
-    clear: 'حيّد البحث', retry: 'عاود', loading: 'كنجيب…', failed: 'ما قدرناش نجيبو الفهرس.',
-    offline: 'بلا إنترنت — هاد اللائحة محفوظة',
-    settings: 'الإعدادات', theme: 'المظهر', lang: 'اللغة', size: 'حجم الخط',
-    ink: 'حِبر', night: 'ليل', tile: 'زليج', small: 'صغير', normal: 'عادي', big: 'كبير',
-    refresh: 'حدّث الفهارس', clear_cache: 'حيّد الكاش', about: 'على التطبيق',
-    about_txt: 'خزانة كتقرا الفهارس ديال مشاريعك فـsurge وكتعرضها فبلاصة واحدة. التطبيق على أندرويد كيحمّل الملفات مباشرة للتيليفون.',
-    get_apk: 'حمّل تطبيق أندرويد', cache_cleared: 'تحيّد الكاش.', refreshed: 'تحدّثو الفهارس.',
-    index_of: 'الفهرس', files_n: 'ملف', prev: 'اللي قبل', next: 'اللي من بعد',
-    preview: 'معاينة', close: 'سد', not_preview: 'هاد النوع ما كيتعرضش هنا — حمّلو.', ver: 'النسخة',
-    saved_at: 'محفوظ من'
-  },
-  fusha: {
-    app: 'خزانة', tagline: 'كل ملفاتي في مكان واحد',
-    projects: 'المشاريع', search_all: 'ابحث في كل الملفات…', search_in: 'ابحث في هذا المشروع…', search_hint: 'اكتب كلمة وابحث في كل الملفات',
-    files: 'ملفات', total: 'الحجم', updated: 'آخر تحديث', projects_n: 'مشاريع',
-    all: 'الكل', audio: 'صوت', image: 'صور', book: 'كتب', data: 'بيانات', page: 'صفحات', other: 'أخرى',
-    open: 'فتح', play: 'تشغيل', download: 'تنزيل', copy: 'نسخ الرابط', share: 'مشاركة',
-    open_site: 'فتح في الموقع', copied: 'تم نسخ الرابط.', downloaded: 'تم التنزيل في مجلد التنزيلات.',
-    dl_browser: 'سيُفتح في المتصفح — نزّله من هناك.',
-    empty_p: 'لا توجد ملفات في هذا المشروع.', empty_s: 'لا نتائج.',
-    clear: 'إلغاء البحث', retry: 'إعادة المحاولة', loading: 'جارٍ التحميل…', failed: 'تعذّر جلب الفهرس.',
-    offline: 'دون اتصال — هذه اللائحة محفوظة',
-    settings: 'الإعدادات', theme: 'المظهر', lang: 'اللغة', size: 'حجم الخط',
-    ink: 'حِبر', night: 'ليل', tile: 'زليج', small: 'صغير', normal: 'عادي', big: 'كبير',
+  ar: {
+    app: 'خزانة', tagline: 'كل ملفاتي في مكان واحد', projects: 'المشاريع', search_all: 'ابحث في كل الملفات…',
+    search_in: 'ابحث في هذا المشروع…', search_hint: 'اكتب كلمة وابحث في كل الملفات', files: 'ملفات',
+    total: 'الحجم', updated: 'آخر تحديث', projects_n: 'مشاريع', all: 'الكل', audio: 'صوت', image: 'صور',
+    book: 'كتب', data: 'بيانات', page: 'صفحات', other: 'أخرى', open: 'فتح', play: 'تشغيل', download: 'تنزيل',
+    copy: 'نسخ الرابط', share: 'مشاركة', open_site: 'فتح في الموقع', copied: 'تم نسخ الرابط.',
+    downloaded: 'تم التنزيل في مجلد التنزيلات.', dl_browser: 'سيُفتح في المتصفح — نزّله من هناك.',
+    empty_p: 'لا توجد ملفات في هذا المشروع.', empty_s: 'لا نتائج.', clear: 'إلغاء البحث',
+    retry: 'إعادة المحاولة', loading: 'جارٍ التحميل…', failed: 'تعذّر جلب الفهرس.',
+    offline: 'دون اتصال — هذه اللائحة محفوظة', settings: 'الإعدادات', theme: 'المظهر', lang: 'اللغة',
+    size: 'حجم الخط', ink: 'حِبر', night: 'ليل', tile: 'زليج', small: 'صغير', normal: 'عادي', big: 'كبير',
     refresh: 'تحديث الفهارس', clear_cache: 'حذف الكاش', about: 'عن التطبيق',
     about_txt: 'خزانة تقرأ فهارس مشاريعك على surge وتعرضها في مكان واحد. تطبيق أندرويد ينزّل الملفات مباشرة إلى الهاتف.',
     get_apk: 'تنزيل تطبيق أندرويد', cache_cleared: 'تم حذف الكاش.', refreshed: 'تم تحديث الفهارس.',
-    index_of: 'الفهرس', files_n: 'ملف', prev: 'السابق', next: 'التالي',
-    preview: 'معاينة', close: 'إغلاق', not_preview: 'هذا النوع لا يُعرض هنا — نزّله.', ver: 'الإصدار',
-    saved_at: 'محفوظ من'
+    index_of: 'الفهرس', files_n: 'ملف', prev: 'السابق', next: 'التالي', preview: 'معاينة', close: 'إغلاق',
+    not_preview: 'هذا النوع لا يُعرض هنا — نزّله.', ver: 'الإصدار', saved_at: 'محفوظ من', back: 'رجوع',
+    options: 'خيارات', player: 'المشغّل', close_player: 'إغلاق المشغّل', seek: 'موضع التشغيل',
+    speed: 'سرعة التشغيل', back15: '15 ثانية للخلف', fwd15: '15 ثانية للأمام', minus15: '-15 ثانية',
+    plus15: '+15 ثانية', other_files: 'ملفات', title_home: 'خزانة', title_search: 'بحث — خزانة',
+    a11y_file: (title, type, size) => '{title}، {type}، {size}'.replace("{title}", title).replace("{type}", type).replace("{size}", size),
+    title_settings: 'الإعدادات — خزانة', a11y_row: 'ملف',
+  },
+  en: {
+    app: 'Khazna', tagline: 'All my files in one place', projects: 'Projects',
+    search_all: 'Search all files…', search_in: 'Search this project…',
+    search_hint: 'Type a word to search every file', files: 'files', total: 'Size', updated: 'Updated',
+    projects_n: 'projects', all: 'All', audio: 'Audio', image: 'Images', book: 'Books', data: 'Data',
+    page: 'Pages', other: 'Other', open: 'Open', play: 'Play', download: 'Download', copy: 'Copy link',
+    share: 'Share', open_site: 'Open on the site', copied: 'Link copied.', downloaded: 'Saved to Downloads.',
+    dl_browser: 'Opening in the browser — save it from there.', empty_p: 'No files in this project.',
+    empty_s: 'No results.', clear: 'Clear search', retry: 'Try again', loading: 'Loading…',
+    failed: 'Could not load the index.', offline: 'Offline — showing the saved list', settings: 'Settings',
+    theme: 'Theme', lang: 'Language', size: 'Text size', ink: 'Ink', night: 'Night', tile: 'Tile',
+    small: 'Small', normal: 'Normal', big: 'Large', refresh: 'Refresh indexes', clear_cache: 'Clear cache',
+    about: 'About',
+    about_txt: 'Khazna reads the manifests of your surge projects and shows them in one place. The Android app downloads files straight to your phone.',
+    get_apk: 'Get the Android app', cache_cleared: 'Cache cleared.', refreshed: 'Indexes refreshed.',
+    index_of: 'index', files_n: 'files', prev: 'Previous', next: 'Next', preview: 'Preview', close: 'Close',
+    not_preview: 'This type does not preview here — download it.', ver: 'Version', saved_at: 'Saved from',
+    back: 'Back', options: 'Options', player: 'Player', close_player: 'Close player',
+    seek: 'Playback position', speed: 'Playback speed', back15: '15 seconds back',
+    fwd15: '15 seconds forward', minus15: '-15 s', plus15: '+15 s', other_files: 'Files',
+    a11y_file: (title, type, size) => '{title}, {type}, {size}'.replace("{title}", title).replace("{type}", type).replace("{size}", size),
+    title_home: 'Khazna', title_search: 'Search — Khazna', title_settings: 'Settings — Khazna',
+    a11y_row: 'File',
+  },
+  fr: {
+    app: 'Khazna', tagline: 'Tous mes fichiers au même endroit', projects: 'Projets',
+    search_all: 'Rechercher dans tous les fichiers…', search_in: 'Rechercher dans ce projet…',
+    search_hint: 'Tapez un mot pour chercher partout', files: 'fichiers', total: 'Taille',
+    updated: 'Mis à jour', projects_n: 'projets', all: 'Tout', audio: 'Audio', image: 'Images',
+    book: 'Livres', data: 'Données', page: 'Pages', other: 'Autres', open: 'Ouvrir', play: 'Lire',
+    download: 'Télécharger', copy: 'Copier le lien', share: 'Partager', open_site: 'Ouvrir sur le site',
+    copied: 'Lien copié.', downloaded: 'Enregistré dans Téléchargements.',
+    dl_browser: 'Ouverture dans le navigateur — enregistrez-le depuis là.',
+    empty_p: 'Aucun fichier dans ce projet.', empty_s: 'Aucun résultat.', clear: 'Effacer la recherche',
+    retry: 'Réessayer', loading: 'Chargement…', failed: 'Impossible de charger l’index.',
+    offline: 'Hors ligne — liste enregistrée', settings: 'Réglages', theme: 'Thème', lang: 'Langue',
+    size: 'Taille du texte', ink: 'Encre', night: 'Nuit', tile: 'Zellige', small: 'Petit', normal: 'Normal',
+    big: 'Grand', refresh: 'Actualiser les index', clear_cache: 'Vider le cache', about: 'À propos',
+    about_txt: 'Khazna lit les index de vos projets surge et les affiche au même endroit. L’application Android télécharge les fichiers directement sur le téléphone.',
+    get_apk: 'Télécharger l’application Android', cache_cleared: 'Cache vidé.',
+    refreshed: 'Index actualisés.', index_of: 'index', files_n: 'fichiers', prev: 'Précédent',
+    next: 'Suivant', preview: 'Aperçu', close: 'Fermer',
+    not_preview: 'Ce type ne s’affiche pas ici — téléchargez-le.', ver: 'Version',
+    saved_at: 'Enregistré depuis', back: 'Retour', options: 'Options', player: 'Lecteur',
+    close_player: 'Fermer le lecteur', seek: 'Position de lecture', speed: 'Vitesse de lecture',
+    back15: '15 secondes en arrière', fwd15: '15 secondes en avant', minus15: '-15 s', plus15: '+15 s',
+    other_files: 'Fichiers', title_home: 'Khazna', title_search: 'Recherche — Khazna',
+    a11y_file: (title, type, size) => '{title}, {type}, {size}'.replace("{title}", title).replace("{type}", type).replace("{size}", size),
+    title_settings: 'Réglages — Khazna', a11y_row: 'Fichier',
   }
 };
-const t = k => (STR[state.prefs.lang] || STR.darija)[k] || k;
+
+const LANGS = ['ar', 'en', 'fr'];
+const LANG = () => (LANGS.indexOf(state.prefs.lang) >= 0 ? state.prefs.lang : 'ar');
+const t = k => (STR[LANG()] || STR.ar)[k] || k;
 
 /* ---------------- formatting ---------------- */
 function bytes(n) {
   if (!n && n !== 0) return '';
-  const u = ['بايت', 'كيلو', 'ميغا', 'غيغا'];
+  const u = LANG() === 'ar' ? ['بايت', 'كيلو', 'ميغا', 'غيغا'] : (LANG() === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB']);
   let i = 0, v = n;
   while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
   return (i === 0 ? v : v.toFixed(v < 10 ? 1 : 0)) + ' ' + u[i];
@@ -202,7 +240,7 @@ function allFiles() {
 function grouped(files) {
   const map = new Map();
   files.forEach(f => {
-    const g = f.group || 'ملفات';
+    const g = f.group || t('other_files');
     if (!map.has(g)) map.set(g, []);
     map.get(g).push(f);
   });
@@ -244,7 +282,7 @@ async function render() {
 function bar(title, sub, backHash, actions = '') {
   return `<header class="appbar">
     <div class="row">
-      ${backHash ? `<button class="iconbtn back" aria-label="رجوع" data-nav="${backHash}">${ICON.back}</button>` : ''}
+      ${backHash ? `<button class="iconbtn back" aria-label="${esc(t('back'))}" data-nav="${backHash}" aria-label="${esc(t('back'))}">${ICON.back}</button>` : ''}
       <div style="flex:1;min-width:0">
         <h1>${esc(title)}</h1>
         ${sub ? `<p class="sub">${sub}</p>` : ''}
@@ -262,7 +300,7 @@ function searchBox(placeholder, value = '', id = 'q') {
 }
 
 async function renderHome(view) {
-  document.title = 'خزانة';
+  document.title = t('title_home');
   view.innerHTML = bar(t('app'), esc(t('tagline')), null,
     `<button class="iconbtn" data-refresh aria-label="${esc(t('refresh'))}">${ICON.refresh}</button>` +
     `<button class="iconbtn" data-nav="#/settings" aria-label="${esc(t('settings'))}">${ICON.gear}</button>`) +
@@ -322,7 +360,7 @@ async function renderProject(view, id) {
     wireNav(view);
     return;
   }
-  document.title = project.title + ' — خزانة';
+  document.title = project.title + ' — ' + t('app');
   view.innerHTML = bar(project.title,
     `<span class="num">${project.count || 0}</span> ${t('files_n')} · <span class="num">${bytes(project.totalBytes)}</span>`,
     '#/',
@@ -397,11 +435,11 @@ function paintFiles(body, project, files, q) {
 }
 
 function rowHTML(project, f) {
-  return `<div class="frow" role="button" tabindex="0" data-path="${esc(f.path)}" aria-label="${esc(f.title)}، ${f.type}، ${bytes(f.size)}">
+  return `<div class="frow" role="button" tabindex="0" data-path="${esc(f.path)}" aria-label="${esc((STR[LANG()].a11y_file || STR.ar.a11y_file)(f.title, t(f.type) || f.type, bytes(f.size)))}">
     <span class="ftile ${f.type}">${ICON[f.type] || ICON.other}</span>
     <span class="ftext"><span class="t">${esc(f.title)}</span><span class="p">${esc(f.path)}</span></span>
     <span class="fsize">${bytes(f.size)}</span>
-    <button class="fmenu" data-menu="${esc(f.path)}" aria-label="خيارات">${ICON.dots}</button>
+    <button class="fmenu" data-menu="${esc(f.path)}" aria-label="${esc(t('options'))}">${ICON.dots}</button>
   </div>`;
 }
 
@@ -420,7 +458,7 @@ function wireRows(scope, project) {
 }
 
 async function renderSearch(view, q) {
-  document.title = 'بحث — خزانة';
+  document.title = t('title_search');
   view.innerHTML = bar(t('app'), '', '#/', '') + `<main>${searchBox(t('search_all'), q)}<div id="s-body">
     <div class="skel" style="margin-top:16px"></div></div></main>`;
   wireNav(view);
@@ -456,7 +494,7 @@ function paintSearch(body, q) {
         <span class="ftile ${f.type}">${ICON[f.type] || ICON.other}</span>
         <span class="ftext"><span class="t">${esc(f.title)}</span><span class="p">${esc(p.title)} · ${esc(f.path)}</span></span>
         <span class="fsize">${bytes(f.size)}</span>
-        <button class="fmenu" data-menu="${esc(f.path)}" aria-label="خيارات">${ICON.dots}</button>
+        <button class="fmenu" data-menu="${esc(f.path)}" aria-label="${esc(t('options'))}">${ICON.dots}</button>
       </div>`).join('')}</div>`;
   $$('.frow', body).forEach(row => {
     const p = (state.projects.projects || []).find(x => x.id === row.dataset.p);
@@ -468,7 +506,7 @@ function paintSearch(body, q) {
 }
 
 function renderSettings(view) {
-  document.title = t('settings') + ' — خزانة';
+  document.title = t('title_settings');
   view.innerHTML = bar(t('settings'), '', '#/', '') + `<main>
     <div class="set-card">
       <div class="set-row"><span class="lab">${t('theme')}</span>
@@ -477,8 +515,9 @@ function renderSettings(view) {
         </span></div>
       <div class="set-row"><span class="lab">${t('lang')}</span>
         <span class="seg" data-seg="lang">
-          <button data-v="darija" aria-pressed="${state.prefs.lang === 'darija'}">داريجة</button>
-          <button data-v="fusha" aria-pressed="${state.prefs.lang === 'fusha'}">الفصحى</button>
+          <button data-v="ar" aria-pressed="${LANG() === 'ar'}">العربية</button>
+          <button data-v="en" aria-pressed="${LANG() === 'en'}">English</button>
+          <button data-v="fr" aria-pressed="${LANG() === 'fr'}">Français</button>
         </span></div>
       <div class="set-row"><span class="lab">${t('size')}</span>
         <span class="seg" data-seg="scale">
@@ -559,7 +598,7 @@ function openMenu(project, file) {
   if (file.type === 'audio') {
     items.push(['play', ICON.play, t('play')]);
     const cur = state.audio.queue[state.audio.i];
-    if (cur && cur.path === file.path) { items.push(['back15', ICON.prev, '‑15 ثانية']); items.push(['fwd15', ICON.next, '+15 ثانية']); }
+    if (cur && cur.path === file.path) { items.push(['back15', ICON.prev, t('minus15')]); items.push(['fwd15', ICON.next, t('plus15')]); }
   }
   if (file.type === 'image') items.push(['open', ICON.image, t('open')]);
   items.push(['download', ICON.down, t('download')]);
@@ -769,16 +808,41 @@ function initViewer() {
   }, { passive: true });
 }
 
+/* ---------------- chrome labels (static markup) ---------------- */
+function paintChrome() {
+  const set = (sel, text) => { const el = $(sel); if (el) el.setAttribute('aria-label', text); };
+  set('#player', t('player'));
+  set('#p-prev', t('prev'));
+  set('#p-play', t('play'));
+  set('#p-next', t('next'));
+  set('#p-seek', t('seek'));
+  set('#p-speed', t('speed'));
+  set('#p-close', t('close_player'));
+  set('#v-close', t('close'));
+  set('#v-prev', t('prev'));
+  set('#v-next', t('next'));
+  set('#v-dl', t('download'));
+  set('#v-copy', t('copy'));
+}
+
 /* ---------------- prefs ---------------- */
 function applyPrefs() {
   document.documentElement.dataset.theme = state.prefs.theme;
   document.documentElement.style.setProperty('--scale', state.prefs.scale);
-  document.documentElement.lang = 'ar';
-  document.documentElement.dir = 'rtl';
+  document.documentElement.lang = LANG();
+  document.documentElement.dir = LANG() === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title_home');
+  paintChrome();
 }
 
 /* ---------------- boot ---------------- */
 async function boot() {
+  const qs = new URLSearchParams(location.search);
+  const forced = qs.get('lang');
+  if (forced && LANGS.indexOf(forced) >= 0) {
+    state.prefs.lang = forced;
+    LS.set('khazna.lang', forced);
+  }
   applyPrefs();
   loadProjects(false).then(() => { if (state.route.name === 'settings') render(); });
   initPlayer();
